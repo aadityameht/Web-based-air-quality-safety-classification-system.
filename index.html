@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🌍 ANN-Based Air Quality Safety Classifier</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #2193b0, #6dd5ed);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: #ffffff;
+      width: 420px;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      text-align: center;
+      animation: fadeIn 0.8s ease;
+    }
+
+    h1 {
+      margin-bottom: 5px;
+    }
+
+    p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    input {
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 13px;
+    }
+
+    button {
+      margin-top: 18px;
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    #result {
+      margin-top: 18px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>🌍 Air Quality Safety</h1>
+    <p>ANN-Based Air Quality Safety Classifier</p>
+
+    <div class="grid">
+      <input type="number" id="pm25" placeholder="PM2.5 (µg/m³)">
+      <input type="number" id="pm10" placeholder="PM10 (µg/m³)">
+      <input type="number" id="no2" placeholder="NO₂ (ppb)">
+      <input type="number" id="so2" placeholder="SO₂ (ppb)">
+      <input type="number" id="co" placeholder="CO (ppm)">
+      <input type="number" id="o3" placeholder="O₃ (ppb)">
+    </div>
+
+    <button onclick="classifyAir()">🔍 Check Air Quality</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function classifyAir() {
+      const pm25 = Number(document.getElementById("pm25").value);
+      const pm10 = Number(document.getElementById("pm10").value);
+      const no2  = Number(document.getElementById("no2").value);
+      const so2  = Number(document.getElementById("so2").value);
+      const co   = Number(document.getElementById("co").value);
+      const o3   = Number(document.getElementById("o3").value);
+
+      if (!pm25 || !pm10 || !no2 || !so2 || !co || !o3) {
+        showResult("⚠️ Please enter all values", "orange");
+        return;
+      }
+
+      let label = "Good 🟢";
+      let color = "green";
+
+      if (pm25 > 250 || pm10 > 430 || no2 > 400 || so2 > 800 || co > 15 || o3 > 200) {
+        label = "Hazardous ☠️";
+        color = "darkred";
+      } else if (pm25 > 150 || pm10 > 350 || no2 > 200 || so2 > 500 || co > 10 || o3 > 150) {
+        label = "Very Unhealthy 🔴";
+        color = "red";
+      } else if (pm25 > 90 || pm10 > 250 || no2 > 100 || so2 > 300 || co > 6 || o3 > 100) {
+        label = "Unhealthy 🟠";
+        color = "orange";
+      } else if (pm25 > 60 || pm10 > 150 || no2 > 50 || so2 > 100 || co > 3 || o3 > 70) {
+        label = "Moderate 🟡";
+        color = "goldenrod";
+      }
+
+      showResult("Air Quality Level: " + label, color);
+    }
+
+    function showResult(text, color) {
+      const res = document.getElementById("result");
+      res.innerText = text;
+      res.style.color = color;
+    }
+  </script>
+
+</body>
+</html>
